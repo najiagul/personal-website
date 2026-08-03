@@ -9,22 +9,22 @@ const web3formsKey = '36990791-ebf0-45ae-8df6-ce639f350422';
 
 const experience = [
   {
-    when: 'now',
+    when: 'Nov 2024 – present',
     whenAccent: true,
     role: 'Product Manager',
     note: 'Helping product teams do their best work, on the Product Excellence team.',
     company: 'SAP',
   },
   {
-    when: 'before',
+    when: 'Sep 2022 – Mar 2024',
     whenAccent: false,
     role: 'Data Science Consultant',
     note: 'Building AI solutions end to end, from first idea to launch.',
     company: 'IBM',
   },
   {
-    when: 'a while',
-    whenAccent: false,
+    when: '2020 – present',
+    whenAccent: true,
     role: 'Technical Writer',
     note: "Turning complex concepts into clear, compelling stories for each brand's voice.",
     company: 'Microsoft · Meta · Red Hat · CircleCI',
@@ -163,13 +163,13 @@ const mottoHalf = Array.from({ length: 4 }, () => mottoPhrases).flat();
     </div>
   </section>
 
-  <!-- ============ these days ============ -->
+  <!-- ============ current interests ============ -->
   <section id="now" class="colset">
-    <div class="eyebrow reveal">these<br />days</div>
+    <div class="eyebrow reveal">current<br />interests</div>
     <div class="colset-body reveal">
       <p class="lead">
-        I'm most interested in <em>trustworthy, safe AI</em> — particularly how it's reshaping
-        society, and what that means for all of us.
+        These days, I'm most interested in <em>trustworthy, safe AI</em> — particularly how
+        it's reshaping society, and what that means for all of us.
       </p>
       <p class="body">
         I'm also fascinated by startups, entrepreneurship, and the creator economy. My
@@ -184,7 +184,6 @@ const mottoHalf = Array.from({ length: 4 }, () => mottoPhrases).flat();
     <div class="sayhi-inner">
       <!-- lead-in -->
       <div class="sayhi-lead">
-        <div class="eyebrow">let's work together</div>
         <h2 class="sayhi-head">
           Currently open to <em>fractional PM</em> engagements.
         </h2>
@@ -195,13 +194,16 @@ const mottoHalf = Array.from({ length: 4 }, () => mottoPhrases).flat();
         </p>
       </div>
 
-      <!-- approach -->
-      <div class="colset approach">
-        <div class="eyebrow">my approach<br />to work</div>
+      <!-- approach (collapsed by default; expands on click) -->
+      <details class="approach">
+        <summary class="approach-summary">
+          <span class="eyebrow">my approach to work</span>
+          <span class="approach-toggle" aria-hidden="true"></span>
+        </summary>
         <div class="approach-body">
           {
             approach.map((item) => (
-              <div class="approach-row reveal">
+              <div class="approach-row">
                 <div class="approach-n">{item.n}</div>
                 <div>
                   <div class="approach-title">{item.title}</div>
@@ -211,7 +213,7 @@ const mottoHalf = Array.from({ length: 4 }, () => mottoPhrases).flat();
             ))
           }
         </div>
-      </div>
+      </details>
 
       <!-- contact form -->
       <div class="colset">
@@ -581,7 +583,7 @@ const mottoHalf = Array.from({ length: 4 }, () => mottoPhrases).flat();
   }
   .exp-row {
     display: grid;
-    grid-template-columns: 120px 1fr auto;
+    grid-template-columns: 170px 1fr auto;
     gap: 28px;
     align-items: baseline;
     padding: 26px 0;
@@ -651,7 +653,45 @@ const mottoHalf = Array.from({ length: 4 }, () => mottoPhrases).flat();
   }
   .sayhi-lead .hero-sub { margin-top: 0; max-width: 640px; }
 
-  .approach { padding: 0; margin-bottom: 100px; }
+  /* collapsible approach disclosure */
+  .approach {
+    max-width: 720px;
+    margin-bottom: 100px;
+    border-top: 1px solid var(--hairline-strong);
+  }
+  .approach-summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 26px 0;
+    border-bottom: 1px solid var(--hairline-strong);
+  }
+  .approach-summary::-webkit-details-marker { display: none; }
+  .approach-summary .eyebrow { padding-top: 0; }
+  .approach-summary:hover .eyebrow { color: var(--ink); }
+  /* plus sign that rotates into an x when open */
+  .approach-toggle {
+    position: relative;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+  }
+  .approach-toggle::before,
+  .approach-toggle::after {
+    content: '';
+    position: absolute;
+    background: var(--accent);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .approach-toggle::before { width: 16px; height: 1.5px; }
+  .approach-toggle::after { width: 1.5px; height: 16px; }
+  .approach[open] .approach-toggle { transform: rotate(135deg); }
   .approach-body { max-width: 720px; }
   .approach-row {
     display: grid;
@@ -661,6 +701,7 @@ const mottoHalf = Array.from({ length: 4 }, () => mottoPhrases).flat();
     padding: 26px 0;
     border-top: 1px solid var(--hairline-strong);
   }
+  .approach-row:first-child { border-top: none; }
   .approach-row:last-child { border-bottom: 1px solid var(--hairline-strong); }
   .approach-n {
     font-family: var(--font-mono);

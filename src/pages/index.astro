@@ -31,6 +31,10 @@ const experience = [
   },
 ];
 
+/* ---- ARCHIVED ---- Data for the "my approach to work" disclosure in the
+   say-hi section. The markup that consumed it is archived too, further down
+   this file. To restore, delete the comment markers around both blocks.
+
 const approach = [
   {
     n: '01',
@@ -59,14 +63,16 @@ const approach = [
   },
 ];
 
+   ---- END ARCHIVED ---- */
+
 // Motto marquee: one half repeated twice for a seamless -50% loop.
 const mottoPhrases = ['bridge the gap', 'translate the complex', 'build with intention'];
 const mottoHalf = Array.from({ length: 4 }, () => mottoPhrases).flat();
 ---
 
 <Base
-  title="Najia Gul — fractional product manager for AI teams"
-  description="I help teams turn complicated technology into products people can understand, trust, and love — a fractional PM, former data scientist, currently at SAP."
+  title="Najia Gul — product analyst and technical writer"
+  description="I help teams turn complicated technology into products people can understand, trust, and love — a product analyst at SAP, former data scientist, and technical writer."
 >
   <!-- ============ top bar ============ -->
   <header class="topbar">
@@ -182,6 +188,14 @@ const mottoHalf = Array.from({ length: 4 }, () => mottoPhrases).flat();
   <!-- ============ say hi / contact ============ -->
   <section id="say-hi" class="sayhi">
     <div class="sayhi-inner">
+      {/* ---- ARCHIVED ---- The fractional-engagement lead-in and the
+           "my approach to work" disclosure. Removed from the page; the
+           contact form below stays live. The .sayhi-lead, .sayhi-head and
+           .approach CSS rules are left intact, so restoring this block
+           needs no other change. To restore, delete the comment markers
+           that open and close this block, and the matching ones around the
+           `approach` array in the frontmatter.
+
       <!-- lead-in -->
       <div class="sayhi-lead">
         <h2 class="sayhi-head">
@@ -215,6 +229,8 @@ const mottoHalf = Array.from({ length: 4 }, () => mottoPhrases).flat();
         </div>
       </details>
 
+           ---- END ARCHIVED ---- */}
+
       <!-- contact form -->
       <div class="colset">
         <div class="eyebrow">say<br />hi</div>
@@ -225,7 +241,7 @@ const mottoHalf = Array.from({ length: 4 }, () => mottoPhrases).flat();
           method="POST"
         >
           <input type="hidden" name="access_key" value={web3formsKey} />
-          <input type="hidden" name="subject" value="Fractional PM — let's talk" data-subject-field />
+          <input type="hidden" name="subject" value="Let's talk" data-subject-field />
           <input type="hidden" name="from_name" value="najiagul.com contact form" />
           <!-- honeypot: bots fill this, humans never see it -->
           <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" />
@@ -357,7 +373,7 @@ const mottoHalf = Array.from({ length: 4 }, () => mottoPhrases).flat();
     const button = form.querySelector('.send-btn');
     const subjectField = form.querySelector('[data-subject-field]');
     const subjectInput = form.querySelector('#subject');
-    const defaultSubject = "Fractional PM — let's talk";
+    const defaultSubject = "Let's talk";
 
     const setStatus = (msg, kind) => {
       status.textContent = msg;

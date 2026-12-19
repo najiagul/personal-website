@@ -31,42 +31,14 @@ const experience = [
   },
 ];
 
-const approach = [
-  {
-    n: '01',
-    title: 'Immersion',
-    body: 'The first weeks go deep into your product, users, and metrics — so everything after rests on real context.',
-  },
-  {
-    n: '02',
-    title: 'Find where users stall',
-    body: 'Interviews and your own usage data, turned into a ranked list of fixes your team can start on immediately.',
-  },
-  {
-    n: '03',
-    title: 'Product specifications',
-    body: 'Small, tightly scoped releases, written so engineering can start building without a clarification round.',
-  },
-  {
-    n: '04',
-    title: 'Evals from day one',
-    body: 'A runnable definition of "good" for every AI feature, with a suite that keeps working long after the engagement ends.',
-  },
-  {
-    n: '05',
-    title: 'Hands-on when it helps',
-    body: "I don't stay in the doc! When the team is stretched, I build alongside your engineers: prototypes, eval pipelines, the plumbing around the model.",
-  },
-];
-
 // Motto marquee: one half repeated twice for a seamless -50% loop.
 const mottoPhrases = ['bridge the gap', 'translate the complex', 'build with intention'];
 const mottoHalf = Array.from({ length: 4 }, () => mottoPhrases).flat();
 ---
 
 <Base
-  title="Najia Gul — fractional product manager for AI teams"
-  description="I help teams turn complicated technology into products people can understand, trust, and love — a fractional PM, former data scientist, currently at SAP."
+  title="Najia Gul — product manager"
+  description="I help teams turn complicated technology into products people can understand, trust, and love — a product manager and former data scientist, currently at SAP."
 >
   <!-- ============ top bar ============ -->
   <header class="topbar">
@@ -182,39 +154,6 @@ const mottoHalf = Array.from({ length: 4 }, () => mottoPhrases).flat();
   <!-- ============ say hi / contact ============ -->
   <section id="say-hi" class="sayhi">
     <div class="sayhi-inner">
-      <!-- lead-in -->
-      <div class="sayhi-lead">
-        <h2 class="sayhi-head">
-          Currently open to <em>fractional PM</em> engagements.
-        </h2>
-        <p class="hero-sub">
-          If you're shipping something ambitious — especially with AI in the mix — and want a
-          product partner who can go deep fast and leave your team better than they found it,
-          let's talk. Here's how I like to work.
-        </p>
-      </div>
-
-      <!-- approach (collapsed by default; expands on click) -->
-      <details class="approach">
-        <summary class="approach-summary">
-          <span class="eyebrow">my approach to work</span>
-          <span class="approach-toggle" aria-hidden="true"></span>
-        </summary>
-        <div class="approach-body">
-          {
-            approach.map((item) => (
-              <div class="approach-row">
-                <div class="approach-n">{item.n}</div>
-                <div>
-                  <div class="approach-title">{item.title}</div>
-                  <div class="approach-desc">{item.body}</div>
-                </div>
-              </div>
-            ))
-          }
-        </div>
-      </details>
-
       <!-- contact form -->
       <div class="colset">
         <div class="eyebrow">say<br />hi</div>
@@ -225,7 +164,7 @@ const mottoHalf = Array.from({ length: 4 }, () => mottoPhrases).flat();
           method="POST"
         >
           <input type="hidden" name="access_key" value={web3formsKey} />
-          <input type="hidden" name="subject" value="Fractional PM — let's talk" data-subject-field />
+          <input type="hidden" name="subject" value="Let's talk" data-subject-field />
           <input type="hidden" name="from_name" value="najiagul.com contact form" />
           <!-- honeypot: bots fill this, humans never see it -->
           <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" />
@@ -357,7 +296,7 @@ const mottoHalf = Array.from({ length: 4 }, () => mottoPhrases).flat();
     const button = form.querySelector('.send-btn');
     const subjectField = form.querySelector('[data-subject-field]');
     const subjectInput = form.querySelector('#subject');
-    const defaultSubject = "Fractional PM — let's talk";
+    const defaultSubject = "Let's talk";
 
     const setStatus = (msg, kind) => {
       status.textContent = msg;
@@ -632,95 +571,6 @@ const mottoHalf = Array.from({ length: 4 }, () => mottoPhrases).flat();
     border-top: 1px solid var(--hairline);
     padding-top: 70px;
   }
-  .sayhi-lead {
-    max-width: 780px;
-    margin-bottom: 90px;
-  }
-  .sayhi-lead .eyebrow {
-    padding-top: 0;
-    margin-bottom: 24px;
-  }
-  .sayhi-head {
-    font-family: var(--font-serif);
-    font-weight: 400;
-    font-size: 40px;
-    line-height: 1.08;
-    margin-bottom: 22px;
-  }
-  .sayhi-head em {
-    font-style: italic;
-    color: var(--accent);
-  }
-  .sayhi-lead .hero-sub { margin-top: 0; max-width: 640px; }
-
-  /* collapsible approach disclosure */
-  .approach {
-    max-width: 720px;
-    margin-bottom: 100px;
-    border-top: 1px solid var(--hairline-strong);
-  }
-  .approach-summary {
-    list-style: none;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    padding: 26px 0;
-    border-bottom: 1px solid var(--hairline-strong);
-  }
-  .approach-summary::-webkit-details-marker { display: none; }
-  .approach-summary .eyebrow { padding-top: 0; }
-  .approach-summary:hover .eyebrow { color: var(--ink); }
-  /* plus sign that rotates into an x when open */
-  .approach-toggle {
-    position: relative;
-    width: 16px;
-    height: 16px;
-    flex-shrink: 0;
-    transition: transform 0.25s ease;
-  }
-  .approach-toggle::before,
-  .approach-toggle::after {
-    content: '';
-    position: absolute;
-    background: var(--accent);
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-  }
-  .approach-toggle::before { width: 16px; height: 1.5px; }
-  .approach-toggle::after { width: 1.5px; height: 16px; }
-  .approach[open] .approach-toggle { transform: rotate(135deg); }
-  .approach-body { max-width: 720px; }
-  .approach-row {
-    display: grid;
-    grid-template-columns: 60px 1fr;
-    gap: 24px;
-    align-items: baseline;
-    padding: 26px 0;
-    border-top: 1px solid var(--hairline-strong);
-  }
-  .approach-row:first-child { border-top: none; }
-  .approach-row:last-child { border-bottom: 1px solid var(--hairline-strong); }
-  .approach-n {
-    font-family: var(--font-mono);
-    font-size: 14px;
-    color: var(--accent);
-  }
-  .approach-title {
-    font-family: var(--font-serif);
-    font-size: 23px;
-    color: var(--ink);
-    margin-bottom: 6px;
-  }
-  .approach-desc {
-    font-weight: 300;
-    font-size: 16px;
-    line-height: 1.65;
-    color: var(--body);
-  }
-
   /* ---------- contact card ---------- */
   .sayhi .colset { padding: 0; }
   .card {
@@ -858,8 +708,7 @@ const mottoHalf = Array.from({ length: 4 }, () => mottoPhrases).flat();
       padding-bottom: 60px;
     }
     .portrait { max-width: 280px; }
-    .colset,
-    .sayhi .colset {
+    .colset {
       grid-template-columns: 1fr;
       gap: 16px;
       padding-top: 70px;
@@ -879,7 +728,6 @@ const mottoHalf = Array.from({ length: 4 }, () => mottoPhrases).flat();
     }
     h1 { font-size: 34px; }
     .lead,
-    .sayhi-head,
     .section-head,
     .footer-line { font-size: 28px; }
     .exp-row {

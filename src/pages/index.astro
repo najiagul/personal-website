@@ -53,11 +53,24 @@ const experience = [
 
   <!-- ============ hero ============ -->
   <section id="top" class="hero">
-    <img class="art art--yellow" src={art('yellow')} alt="" />
-    <img class="art art--pink" src={art('pink')} alt="" />
-    <img class="art art--signal" src={art('signal')} alt="" />
-    <img class="art art--sprig" src={art('sprig')} alt="" />
-    <img class="art art--squiggle" src={art('squiggle')} alt="" />
+    <span class="art art--map" data-art aria-hidden="true">
+      <img class="map" src={art('map')} alt="" />
+      <img class="map-pin" src={art('map-pin')} alt="" />
+    </span>
+    <span class="art art--coffee" data-art aria-hidden="true">
+      <img class="coffee" src={art('coffee')} alt="" />
+      <img class="steam-1" src={art('steam-1')} alt="" />
+      <img class="steam-2" src={art('steam-2')} alt="" />
+      <img class="steam-3" src={art('steam-3')} alt="" />
+    </span>
+    <span class="art art--sprig" data-art aria-hidden="true">
+      <img class="sprig" src={art('sprig')} alt="" />
+    </span>
+    <span class="art art--plane" data-art aria-hidden="true">
+      <img class="plane-trail" src={art('plane-trail')} alt="" />
+      <img class="plane-trail-2" src={art('plane-trail-2')} alt="" />
+      <img class="plane" src={art('plane')} alt="" />
+    </span>
     <div class="hero-copy">
       <h1 class="hello fade-up" style="--delay: 0.1s">
         Hi, I’m <span class="name" data-cat><button type="button" class="name-btn" style={`--swash: url(${art('mark-yellow')})`} aria-pressed="false">Najia</button><span class="cat-window" aria-hidden="true"><span class="cat"><img src={`${base}/cat-body.webp`} alt="" width="440" height="600" /><span class="cat-head"><img src={`${base}/cat-head.webp`} alt="" width="440" height="600" /><img class="cat-eye cat-eye--l" src={`${base}/cat-eye-l.webp`} alt="" width="440" height="600" /><img class="cat-eye cat-eye--r" src={`${base}/cat-eye-r.webp`} alt="" width="440" height="600" /><span class="glint glint--l"></span><span class="glint glint--r"></span></span></span></span></span>.
@@ -95,7 +108,11 @@ const experience = [
 
   <!-- ============ experience ============ -->
   <section id="experience" class="experience">
-    <img class="art art--orange" src={art('orange')} alt="" loading="lazy" />
+    <span class="art art--yoga" data-art aria-hidden="true">
+      <img class="yoga-mat" src={art('yoga-mat')} alt="" />
+      <img class="yoga-sit" src={art('yoga-sit')} alt="" />
+      <img class="yoga-tree" src={art('yoga-tree')} alt="" />
+    </span>
     <div class="exp-head">
       <h2 class="section-head">Experience</h2>
       <img class="exp-chart" src={art('chart')} alt="" loading="lazy" />
@@ -122,8 +139,10 @@ const experience = [
 
   <!-- ============ say hi / contact ============ -->
   <section id="say-hi" class="sayhi">
-    <img class="art art--sky" src={art('sky')} alt="" loading="lazy" />
-    <img class="art art--sprig2" src={art('sprig')} alt="" loading="lazy" />
+    <span class="art art--plant" data-art aria-hidden="true">
+      <img class="plant-leaves" src={art('plant-leaves')} alt="" />
+      <img class="plant-pot" src={art('plant-pot')} alt="" />
+    </span>
     <div class="sayhi-inner">
       <!-- contact form -->
       <div class="colset">
@@ -194,6 +213,16 @@ const experience = [
       if (!name.contains(e.target)) set(false);
     });
   })();
+
+  /* ---------- drawings: tap plays them for a moment (hover is pure CSS) ---------- */
+  document.querySelectorAll('[data-art]').forEach((el) => {
+    let t;
+    el.addEventListener('click', () => {
+      el.classList.add('is-on');
+      clearTimeout(t);
+      t = setTimeout(() => el.classList.remove('is-on'), 3500);
+    });
+  });
 
   /* ---------- scroll reveal ---------- */
   (() => {
@@ -318,20 +347,72 @@ const experience = [
   .hero,
   .experience,
   .sayhi { position: relative; }
-  .art {
+  .art { position: absolute; }
+  .art img {
     position: absolute;
-    max-width: none;
-    height: auto;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     pointer-events: none;
   }
-  .art--yellow { width: 138px; left: -104px; top: 24px; transform: rotate(-14deg); }
-  .art--pink { width: 66px; left: -70px; bottom: 150px; transform: rotate(-9deg); }
-  .art--signal { width: 84px; right: -86px; top: -30px; }
-  .art--sprig { width: 72px; right: -62px; bottom: 36px; transform: rotate(14deg); }
-  .art--squiggle { width: 170px; left: 42px; bottom: 36px; transform: rotate(-3deg); }
-  .art--orange { width: 220px; right: -186px; top: 300px; transform: rotate(-5deg); }
-  .art--sky { width: 120px; left: 44px; bottom: 190px; transform: rotate(-10deg); }
-  .art--sprig2 { width: 70px; right: -52px; bottom: 60px; transform: rotate(-12deg); }
+  .art--map { aspect-ratio: 235 / 194; width: 98px; left: -86px; top: 30px; transform: rotate(-8deg); }
+  .art--coffee { aspect-ratio: 241 / 238; width: 96px; left: -76px; bottom: 170px; transform: rotate(5deg); }
+  .art--sprig { aspect-ratio: 1 / 2; width: 72px; right: -62px; bottom: 36px; transform: rotate(14deg); }
+  .art--plane { aspect-ratio: 716 / 176; width: 391px; left: 40px; bottom: 4px; }
+  .art--yoga { aspect-ratio: 245 / 311; width: 96px; right: -80px; top: 231px; }
+  .art--plant { aspect-ratio: 222 / 306; width: 136px; left: 52px; bottom: 110px; }
+
+  /* Each drawing is a stack of layers; hover (or tap, via .is-on) moves them. */
+  .yoga-sit,
+  .yoga-tree {
+    transform-origin: 50% 92%;
+    transition: opacity 0.35s ease, scale 0.5s cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+  .yoga-tree { opacity: 0; scale: 1 0.6; }
+  .art--yoga:is(:hover, .is-on) .yoga-tree { opacity: 1; scale: 1; }
+  .art--yoga:is(:hover, .is-on) .yoga-sit { opacity: 0; scale: 1 1.25; }
+  .plane { transition: translate 1.6s cubic-bezier(0.4, 0, 0.2, 1); }
+  .plane-trail-2 {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 1.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .art--plane:is(:hover, .is-on) .plane { translate: 31.8% 0; }
+  .art--plane:is(:hover, .is-on) .plane-trail-2 { clip-path: inset(0 20% 0 0); }
+  .map-pin { transform-origin: 71% 48%; }
+  .plant-leaves { transform-origin: 50% 66%; }
+  .sprig { transform-origin: 40% 100%; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .art--coffee:is(:hover, .is-on) .coffee,
+    .art--map:is(:hover, .is-on) .map { animation: art-wiggle 0.7s ease-in-out; }
+    .art--map:is(:hover, .is-on) .map-pin { animation: pin-hop 0.9s ease-in-out infinite; }
+    .art--coffee:is(:hover, .is-on) [class^='steam'] { animation: steam 1.8s ease-out infinite; }
+    .art--coffee:is(:hover, .is-on) .steam-2 { animation-delay: 0.35s; }
+    .art--coffee:is(:hover, .is-on) .steam-3 { animation-delay: 0.7s; }
+    .art--plant:is(:hover, .is-on) .plant-leaves,
+    .art--sprig:is(:hover, .is-on) .sprig { animation: sway 1.8s ease-in-out infinite; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .art img { transition: none; }
+  }
+  @keyframes art-wiggle {
+    20% { rotate: -6deg; }
+    45% { rotate: 5deg; }
+    70% { rotate: -3deg; }
+  }
+  @keyframes pin-hop {
+    40% { translate: 0 -12%; }
+    70% { translate: 0 0; scale: 1.08 0.92; }
+  }
+  @keyframes steam {
+    0% { translate: 0 10%; opacity: 0; }
+    35% { opacity: 1; }
+    100% { translate: 3% -24%; opacity: 0; }
+  }
+  @keyframes sway {
+    25% { rotate: -5deg; }
+    75% { rotate: 5deg; }
+  }
 
   .hero {
     padding-top: 72px;
@@ -397,16 +478,16 @@ const experience = [
   .cat-head {
     position: absolute;
     inset: 0;
-    transform-origin: 49% 46%; /* the neck */
+    transform-origin: 50% 60%; /* the neck */
   }
   .cat-eye {
     transition: transform 0.7s ease 0.9s, filter 0.7s ease 0.9s;
   }
   .cat-eye--l {
-    --eye: 36.9% 27%;
+    --eye: 28.8% 39.2%;
   }
   .cat-eye--r {
-    --eye: 60% 30.6%;
+    --eye: 66.4% 44%;
   }
   .cat-eye {
     transform-origin: var(--eye);
@@ -421,8 +502,8 @@ const experience = [
     opacity: 0;
     transition: opacity 0.5s ease 1.1s;
   }
-  .glint--l { left: 37.6%; top: 24.4%; }
-  .glint--r { left: 60.8%; top: 28%; }
+  .glint--l { left: 30%; top: 35.8%; }
+  .glint--r { left: 67.6%; top: 40.6%; }
 
   .name:hover .name-btn,
   .name.is-open .name-btn,
@@ -733,14 +814,12 @@ const experience = [
     .cat-window { bottom: calc(100% - 12px); }
     .intro-lead { font-size: 23px; }
     .portrait { max-width: 280px; }
-    .art--yellow,
-    .art--pink,
-    .art--signal,
-    .art--orange,
-    .art--sky,
-    .art--sprig2 { display: none; }
+    .art--map { display: none; }
+    .art--coffee { width: 68px; left: auto; right: 24px; bottom: -6px; }
+    .art--yoga { width: 84px; right: 24px; top: auto; bottom: -70px; }
+    .art--plant { width: 74px; left: auto; right: 40px; bottom: auto; top: 136px; }
     .art--sprig { width: 54px; right: auto; left: 318px; bottom: 96px; z-index: 1; }
-    .art--squiggle { width: 140px; bottom: 0; left: 24px; }
+    .art--plane { width: 261px; bottom: -22px; left: 24px; }
     .colset {
       grid-template-columns: 1fr;
       gap: 16px;

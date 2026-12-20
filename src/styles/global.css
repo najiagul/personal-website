@@ -1,32 +1,35 @@
 /* ---------- tokens ---------- */
 :root {
-  --bg: #ffffff;
+  --bg: #fbf1dd;
 
   /* ink / text */
-  --ink: #1a2340;
-  --body: #6b7690;
-  --muted-2: #7c88a1;
-  --muted-3: #8791a8;
-  --nav: #586686;
+  --ink: #2b4192;
+  --body-strong: #35498f;
+  --body: #42548f;
+  --muted-2: #42548f;
+  --muted-3: #4a5b94;
+  --nav: #35498f;
 
   /* accents */
-  --accent: #274bd6;
-  --yellow: #ffcf47;
+  --accent: #b23a15;
+  --yellow: #ffd75e;
+  --mark: #f9df8a;
+  --shadow: rgba(43, 65, 146, 0.16);
 
   /* surfaces */
-  --card: #f6f5f1;
-  --footer-bg: #1a2340;
-  --footer-meta: #b6a88e;
+  --card: #f9dcd8;
+  --footer-bg: #2b4192;
+  --footer-ink: #fff8e8;
+  --footer-meta: #f6c9cf;
 
   /* hairlines */
-  --hairline: rgba(22, 35, 63, 0.14);
-  --hairline-strong: rgba(22, 35, 63, 0.16);
-  --hairline-soft: rgba(22, 35, 63, 0.12);
+  --hairline: rgba(43, 65, 146, 0.28);
+  --hairline-strong: rgba(43, 65, 146, 0.28);
+  --hairline-soft: rgba(43, 65, 146, 0.24);
 
-  /* type */
+  /* type: serif for reading, hand-drawn for small labels */
   --font-serif: 'Crimson Pro Variable', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Plus Jakarta Sans Variable', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
+  --font-hand: 'Shantell Sans Variable', 'Comic Sans MS', cursive;
 }
 
 /* ---------- reset ---------- */
@@ -36,7 +39,7 @@ body {
   min-height: 100%;
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--font-sans);
+  font-family: var(--font-serif);
   font-size: 1rem;
   line-height: 1.6;
   /* Use the browser's default (subpixel) smoothing to match the design's
@@ -45,7 +48,7 @@ body {
 }
 img, svg { max-width: 100%; display: block; }
 
-::selection { background: rgba(255, 207, 71, 0.28); }
+::selection { background: var(--mark); }
 
 a {
   color: var(--accent);
@@ -79,11 +82,4 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     animation-delay: var(--delay, 0s);
   }
   @keyframes fade-up { to { opacity: 1; transform: none; } }
-}
-
-/* Hero cycling word entrance. Global (not component-scoped) so the value
-   referenced from the inline cycling script is never renamed by scoping. */
-@keyframes word-in {
-  0% { opacity: 0; transform: translateY(10px) rotate(-3deg); }
-  100% { opacity: 1; transform: translateY(0) rotate(0deg); }
 }

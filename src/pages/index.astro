@@ -63,8 +63,10 @@ const experience = [
       <img class="steam-2" src={art('steam-2')} alt="" />
       <img class="steam-3" src={art('steam-3')} alt="" />
     </span>
-    <span class="art art--sprig" data-art aria-hidden="true">
-      <img class="sprig" src={art('sprig')} alt="" />
+    <span class="art art--yoga" data-art aria-hidden="true">
+      <img class="yoga-mat" src={art('yoga-mat')} alt="" />
+      <img class="yoga-sit" src={art('yoga-sit')} alt="" />
+      <img class="yoga-tree" src={art('yoga-tree')} alt="" />
     </span>
     <span class="art art--plane" data-art aria-hidden="true">
       <img class="plane-trail" src={art('plane-trail')} alt="" />
@@ -108,10 +110,8 @@ const experience = [
 
   <!-- ============ experience ============ -->
   <section id="experience" class="experience">
-    <span class="art art--yoga" data-art aria-hidden="true">
-      <img class="yoga-mat" src={art('yoga-mat')} alt="" />
-      <img class="yoga-sit" src={art('yoga-sit')} alt="" />
-      <img class="yoga-tree" src={art('yoga-tree')} alt="" />
+    <span class="art art--sprig" data-art aria-hidden="true">
+      <img class="sprig" src={art('sprig')} alt="" />
     </span>
     <div class="exp-head">
       <h2 class="section-head">Experience</h2>
@@ -357,9 +357,9 @@ const experience = [
   }
   .art--map { aspect-ratio: 235 / 194; width: 98px; left: -86px; top: 30px; transform: rotate(-8deg); }
   .art--coffee { aspect-ratio: 241 / 238; width: 96px; left: -76px; bottom: 170px; transform: rotate(5deg); }
-  .art--sprig { aspect-ratio: 1 / 2; width: 72px; right: -62px; bottom: 36px; transform: rotate(14deg); }
+  .art--sprig { aspect-ratio: 1 / 2; width: 72px; right: -62px; top: 220px; transform: rotate(14deg); }
   .art--plane { aspect-ratio: 716 / 176; width: 391px; left: 40px; bottom: 4px; }
-  .art--yoga { aspect-ratio: 245 / 311; width: 96px; right: -80px; top: 231px; }
+  .art--yoga { aspect-ratio: 245 / 311; width: 96px; right: -80px; bottom: 36px; }
   .art--plant { aspect-ratio: 222 / 306; width: 136px; left: 52px; bottom: 110px; }
 
   /* Each drawing is a stack of layers; hover (or tap, via .is-on) moves them. */
@@ -816,9 +816,9 @@ const experience = [
     .portrait { max-width: 280px; }
     .art--map { display: none; }
     .art--coffee { width: 68px; left: auto; right: 24px; bottom: -6px; }
-    .art--yoga { width: 84px; right: 24px; top: auto; bottom: -70px; }
+    .art--yoga { width: 62px; right: auto; left: 318px; bottom: 96px; z-index: 1; }
     .art--plant { width: 74px; left: auto; right: 40px; bottom: auto; top: 136px; }
-    .art--sprig { width: 54px; right: auto; left: 318px; bottom: 96px; z-index: 1; }
+    .art--sprig { width: 50px; right: 36px; top: auto; bottom: -78px; }
     .art--plane { width: 261px; bottom: -22px; left: 24px; }
     .colset {
       grid-template-columns: 1fr;
